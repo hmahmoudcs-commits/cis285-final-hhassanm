@@ -34,6 +34,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { useToast } from '@/components/ui/use-toast'
 import { RecurrenceRule, SplitMode } from '@/generated/prisma/browser'
 import { Locale } from '@/i18n/request'
 import { useAnalytics } from '@/lib/analytics/context'
@@ -191,6 +192,7 @@ export function ExpenseForm({
   runtimeFeatureFlags: RuntimeFeatureFlags
 }) {
   const t = useTranslations('ExpenseForm')
+  const { toast } = useToast()
   const locale = useLocale() as Locale
   const isCreate = expense === undefined
   const searchParams = useSearchParams()
@@ -346,7 +348,14 @@ export function ExpenseForm({
       // still be saved with a rate but no amount to apply it to.
       delete values.conversionRate
     }
-    return onSubmit(values, activeUserId ?? undefined)
+    try {
+      await onSubmit(values, activeUserId ?? undefined)
+    } catch (error) {
+      toast({
+        description: error instanceof Error ? error.message : String(error),
+        variant: 'destructive',
+      })
+    }
   }
 
   const [isIncome, setIsIncome] = useState(Number(form.getValues().amount) < 0)
@@ -1503,7 +1512,15 @@ export function ExpenseForm({
                   { event: 'expense: delete', props: {} },
                   `/groups/${group.id}/expenses`,
                 )
-                await onDelete(activeUserId ?? undefined)
+                try {
+                  await onDelete(activeUserId ?? undefined)
+                } catch (error) {
+                  toast({
+                    description:
+                      error instanceof Error ? error.message : String(error),
+                    variant: 'destructive',
+                  })
+                }
               }}
             ></DeletePopup>
           )}

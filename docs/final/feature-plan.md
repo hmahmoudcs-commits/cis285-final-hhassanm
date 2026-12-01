@@ -189,3 +189,30 @@ the group.
 
 At least three Jest unit tests will be added.
 Manual testing will verify the user interface.
+
+## 6. Implementation and Actual Results
+
+- Added `Group.isClosed` with a default of `false` and applied migration
+  `20261201000000_add_group_closed_status` to the configured database.
+- Added `groups.setClosed`, group header Close/Reopen controls, and a visible
+  closed status banner. Expense mutation failures show a destructive toast,
+  and the new controls use the English message catalog with locale fallback.
+- Expense creation, editing, and deletion now reject closed groups. Expense
+  lookups are scoped to both the expense and group IDs, preventing a forged
+  group ID from targeting another group's expense. Recurring expense
+  generation skips closed groups. Group edits cannot delete participants while
+  the group is closed.
+- Added idempotent `npm run seed:demo` data for group `final-demo`, three
+  participants, and three expenses. The existing Codespace post-create hook
+  detects and runs the script after migrations. The seed succeeded twice.
+- Six Jest unit tests cover closed-group expense creation, editing, and
+  deletion; participant deletion protection; group-ID scoping; and excluding
+  closed groups from recurring expense generation.
+- `npm test`: passed, 42 suites and 522 tests.
+- `npm run check-types`: passed (`tsc --noEmit`).
+- `npm run seed:demo`: passed twice against the configured database.
+- `prisma migrate deploy`: passed and applied the new migration.
+- Manual UI testing passed: closing a group works; the Closed banner appears
+  and persists after refresh; expense creation, editing, and deletion are
+  rejected while closed; reopening works; and expense creation works again
+  after reopening.
