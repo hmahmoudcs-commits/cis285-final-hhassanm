@@ -1,4 +1,37 @@
-# CIS 285 Final Project Starter (Spliit)
+# CIS 285 Final Project
+
+## Close a Group (F1)
+
+**Student:** Hassan Mahmoud
+
+**Feature plan:** [docs/final/feature-plan.md](docs/final/feature-plan.md)
+
+**Pull request:** [#1](https://github.com/hmahmoudcs-commits/cis285-final-hhassanm/pull/1)
+
+This project adds group closing to Spliit. A closed group keeps its expenses
+and balances available for viewing, while preventing expense creation, editing,
+deletion, and recurring expense generation. Reopening the group restores
+expense operations.
+
+### Try the demo
+
+1. On GitHub, select **Code → Codespaces → Create codespace on main** and wait
+   for setup to finish.
+2. Open forwarded port **3000** from the Codespaces **Ports** tab.
+3. Visit `/groups/final-demo` on the forwarded Codespace URL. The existing
+   post-create setup applies Prisma migrations during `npm ci`, then runs
+   `npm run seed:demo` to create this group with three participants and sample
+   expenses.
+
+This project extends the original [Spliit project](https://github.com/spliit-app/spliit),
+created by Sebastien Castiel and contributors and released under the MIT License.
+
+Verification: `npm test` (42 suites, 522 tests) and
+`npm run check-types` pass. Manual feature checks for close/reopen, the closed
+banner after refresh, rejected expense changes while closed, and expense
+creation after reopening all passed.
+
+## Starter Repository (Spliit)
 
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.
 

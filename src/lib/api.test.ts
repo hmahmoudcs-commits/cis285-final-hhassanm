@@ -1,4 +1,10 @@
-import { getGroupExpenses, updateExpense } from './api'
+import {
+  createExpense,
+  deleteExpense,
+  getGroupExpenses,
+  updateExpense,
+  updateGroup,
+} from './api'
 import { prisma } from './prisma'
 import { ExpenseFormValues } from './schemas'
 
@@ -6,8 +12,14 @@ jest.mock('./prisma', () => ({
   prisma: {
     $transaction: jest.fn(),
     activity: { create: jest.fn() },
-    expense: { findMany: jest.fn(), findUnique: jest.fn(), update: jest.fn() },
-    group: { findUnique: jest.fn() },
+    expense: {
+      findMany: jest.fn(),
+      findUnique: jest.fn(),
+      update: jest.fn(),
+      create: jest.fn(),
+      delete: jest.fn(),
+    },
+    group: { findUnique: jest.fn(), update: jest.fn() },
     recurringExpenseLink: { findMany: jest.fn() },
   },
 }))
@@ -89,6 +101,82 @@ describe('getGroupExpenses', () => {
     // Reusing the id would point the existing document at the new expense
     // and take it away from the expense it was uploaded for.
     expect(documents.createMany.data[0].id).not.toBe(document.id)
+  })
+})
+
+describe('closed groups', () => {
+  beforeEach(() => jest.clearAllMocks())
+
+  it('rejects expense creation before writing activity or expense data', async () => {
+    jest
+      .mocked(prisma.group.findUnique)
+      .mockResolvedValue({ isClosed: true, participants: [] } as never)
+    await expect(
+      createExpense({} as ExpenseFormValues, 'closed-group'),
+    ).rejects.toThrow('Group is closed')
+    expect(prisma.expense.create).not.toHaveBeenCalled()
+    expect(prisma.activity.create).not.toHaveBeenCalled()
+  })
+
+  it('rejects expense deletion in a closed group', async () => {
+    jest
+      .mocked(prisma.expense.findUnique)
+      .mockResolvedValue({ id: 'expense-1', title: 'Dinner' } as never)
+    jest
+      .mocked(prisma.group.findUnique)
+      .mockResolvedValue({ isClosed: true, participants: [] } as never)
+    await expect(deleteExpense('closed-group', 'expense-1')).rejects.toThrow(
+      'Group is closed',
+    )
+    expect(prisma.expense.delete).not.toHaveBeenCalled()
+  })
+
+  it('rejects expense edits in a closed group before writing', async () => {
+    jest
+      .mocked(prisma.group.findUnique)
+      .mockResolvedValue({ isClosed: true, participants: [] } as never)
+    await expect(
+      updateExpense('closed-group', 'expense-1', {} as ExpenseFormValues),
+    ).rejects.toThrow('Group is closed')
+    expect(prisma.expense.update).not.toHaveBeenCalled()
+    expect(prisma.activity.create).not.toHaveBeenCalled()
+  })
+
+  it('filters closed groups from automatic recurring expense generation', async () => {
+    jest.mocked(prisma.recurringExpenseLink.findMany).mockResolvedValue([])
+    jest.mocked(prisma.expense.findMany).mockResolvedValue([])
+    await getGroupExpenses('closed-group')
+    expect(prisma.recurringExpenseLink.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          currentFrameExpense: { group: { isClosed: false } },
+        }),
+      }),
+    )
+  })
+
+  it('prevents deleting participants from a closed group', async () => {
+    jest.mocked(prisma.group.findUnique).mockResolvedValue({
+      isClosed: true,
+      participants: [{ id: 'p1' }],
+    } as never)
+    await expect(
+      updateGroup('closed-group', { participants: [] } as never),
+    ).rejects.toThrow('Cannot delete participants')
+    expect(prisma.group.update).not.toHaveBeenCalled()
+  })
+
+  it('scopes expense lookup to its group so a forged group ID cannot mutate it', async () => {
+    jest.mocked(prisma.expense.findUnique).mockResolvedValue(null)
+    await expect(deleteExpense('wrong-group', 'expense-1')).rejects.toThrow(
+      'Invalid expense ID',
+    )
+    expect(prisma.expense.findUnique).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'expense-1', groupId: 'wrong-group' },
+      }),
+    )
+    expect(prisma.expense.delete).not.toHaveBeenCalled()
   })
 })
 

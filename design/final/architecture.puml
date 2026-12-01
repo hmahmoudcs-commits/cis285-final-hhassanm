@@ -1,0 +1,45 @@
+@startuml
+title Spliit - Existing System Architecture
+
+actor User
+
+package "Frontend - Next.js and React" {
+  component "Browser" as Browser
+  component "Pages\nsrc/app/" as Pages
+  component "UI Components\nsrc/components/" as Components
+}
+
+package "Backend - tRPC" {
+  component "Application Router\n_app.ts" as Router
+  component "Group Procedures" as Groups
+  component "Expense Procedures" as Expenses
+  component "Statistics and Balances" as Stats
+}
+
+package "Shared Application Logic - src/lib/" {
+  component "Zod Validation\nschemas.ts" as Validation
+  component "Database Operations\napi.ts" as API
+  component "Balances and Shares" as Logic
+}
+
+component "Prisma ORM\nprisma.ts" as Prisma
+database "PostgreSQL" as DB
+
+User --> Browser
+Browser --> Pages
+Pages --> Components
+Pages --> Router
+Components --> Router
+Router --> Groups
+Router --> Expenses
+Router --> Stats
+Groups --> Validation
+Expenses --> Validation
+Groups --> API
+Expenses --> API
+Stats --> API
+Stats --> Logic
+API --> Prisma
+Prisma --> DB
+
+@enduml

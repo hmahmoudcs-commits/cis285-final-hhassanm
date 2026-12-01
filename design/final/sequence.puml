@@ -1,0 +1,38 @@
+@startuml
+title Close and Reopen Group
+
+actor User
+participant "Group Header" as UI
+participant "tRPC API" as API
+participant "Prisma" as Prisma
+database "PostgreSQL" as DB
+
+User -> UI: Click Close group
+UI -> API: groups.setClosed(groupId, true)
+API -> API: Validate input
+API -> Prisma: Update group status
+Prisma -> DB: Set isClosed = true
+DB --> Prisma: Updated group
+Prisma --> API: Success
+API --> UI: Refresh group data
+UI --> User: Display Closed banner
+
+User -> UI: Attempt to add expense
+UI -> API: Create expense
+API -> Prisma: Check group status
+Prisma -> DB: Read isClosed
+DB --> Prisma: true
+Prisma --> API: Group is closed
+API --> UI: Reject expense
+UI --> User: Display error
+
+User -> UI: Click Reopen group
+UI -> API: groups.setClosed(groupId, false)
+API -> Prisma: Update group status
+Prisma -> DB: Set isClosed = false
+DB --> Prisma: Updated group
+Prisma --> API: Success
+API --> UI: Refresh group data
+UI --> User: Group reopened
+
+@enduml
