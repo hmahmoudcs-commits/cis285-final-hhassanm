@@ -2,15 +2,29 @@
 
 ## Close a Group (F1)
 
+**Student:** Hassan Mahmoud
+
+**Feature plan:** [docs/final/feature-plan.md](docs/final/feature-plan.md)
+
+**Pull request:** [#1](https://github.com/hmahmoudcs-commits/cis285-final-hhassanm/pull/1)
+
 This project adds group closing to Spliit. A closed group keeps its expenses
 and balances available for viewing, while preventing expense creation, editing,
 deletion, and recurring expense generation. Reopening the group restores
 expense operations.
 
-The demo group is available at `/groups/final-demo`. A fresh Codespace applies
-Prisma migrations during `npm ci`, then runs `npm run seed:demo` from the
-existing post-create script to create the demo group with three participants
-and sample expenses.
+### Try the demo
+
+1. On GitHub, select **Code → Codespaces → Create codespace on main** and wait
+   for setup to finish.
+2. Open forwarded port **3000** from the Codespaces **Ports** tab.
+3. Visit `/groups/final-demo` on the forwarded Codespace URL. The existing
+   post-create setup applies Prisma migrations during `npm ci`, then runs
+   `npm run seed:demo` to create this group with three participants and sample
+   expenses.
+
+This project extends the original [Spliit project](https://github.com/spliit-app/spliit),
+created by Sebastien Castiel and contributors and released under the MIT License.
 
 Verification: `npm test` (42 suites, 522 tests) and
 `npm run check-types` pass. Manual feature checks for close/reopen, the closed

@@ -75,3 +75,12 @@ the script checks for and runs `npm run seed:demo`. That script imports
 `dotenv/config`, connects using `POSTGRES_URL_NON_POOLING` (falling back to
 `POSTGRES_PRISMA_URL`), and upserts `final-demo`. The same seed command succeeded
 twice against the configured database.
+
+## Step 4: README and Final Test Count
+
+Prompt: Update the CIS 285 Final Project section with the student name, feature
+plan, pull request, Codespace demo steps, and original Spliit credit; preserve
+the existing README content and verify the recorded test count.
+
+`npm test` was rerun: 42 suites and 522 tests passed. The README, feature plan,
+and this log all report the same result.
