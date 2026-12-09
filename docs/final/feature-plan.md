@@ -216,3 +216,19 @@ Manual testing will verify the user interface.
   and persists after refresh; expense creation, editing, and deletion are
   rejected while closed; reopening works; and expense creation works again
   after reopening.
+
+## Test Results Table
+
+| Requirement | Test | Result |
+|---|---|---|
+| FR-01 | Close group and display Closed banner | Pass |
+| FR-02 | Reopen group and restore expense operations | Pass |
+| FR-03 | Reject expense creation while closed | Pass |
+| FR-04 | Reject expense editing while closed | Pass |
+| FR-05 | Reject expense deletion while closed | Pass |
+| NFR-01 | All 522 tests and 42 test suites pass | Pass |
+| NFR-01 | TypeScript checks | Pass |
+| Additional | Demo seed repeatability | Pass |
+| Additional | Database migration | Pass |
+| Additional | Recurring expense protection | Pass |
+
