@@ -11,7 +11,7 @@ the connection issue.
 
 ## Step 2: Planning
 
-Tool: ChatGPT
+Tool:ChatGPT
 
 Prompts and tasks:
 
