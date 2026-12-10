@@ -15,15 +15,10 @@ Tool: ChatGPT
 
 Prompts and tasks:
 
-- Inspect the existing Prisma schema and generate
-  a PlantUML data model diagram.
-- Inspect the application directory structure and
-  generate an architecture diagram.
-- Examine the existing expense procedures and
-  trace the expense creation request.
-- Design the Close a Group feature with functional
-  requirements, database changes, API changes,
-  UI changes, and a sequence diagram.
+- Helped with understanding the existing application structure and database models.
+- Assisted with creating the architecture and data model diagrams.
+- Helped explain how expense requests are processed.
+- Assisted with planning the Close a Group feature, including requirements, database changes, API design, UI changes, and the sequence diagram.
 
 AI produced the architecture diagram, data model
 diagram, sequence diagram, and feature plan based
