@@ -15,7 +15,7 @@ expense operations.
 
 ### Try the demo
 
-1. On GitHub, select **Code → Codespaces → Create codespace on main** and wait
+1. O GitHub, select **Code → Codespaces → Create codespace on main** and wait
    for setup to finish.
 2. Open forwarded port **3000** from the Codespaces **Ports** tab.
 3. Visit `/groups/final-demo` on the forwarded Codespace URL. The existing
